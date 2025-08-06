@@ -3,15 +3,32 @@
   "version": "1.0.0",
   "description": "json encoder ",
   "main": "index.js",
+  "type": "module",
   "scripts": {
-    "start": "node index.js",
+    "dev": "nodemon --watch src --exec \"node --loader ts-node/esm\" src/index.ts",
+    "build": "tsc",
+    "lint": "eslint . --ext .ts",
+    "start": "node dist/index.js", 
     "test": "test"
   },
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "body-parser": "^2.2.0",
+    "cors": "^2.8.5",
     "crypto-js": "^4.2.0",
+    "dotenv": "^17.2.1",
     "express": "^4.21.1",
     "jsontools": "file:"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.2.0",
+    "eslint": "^9.32.0",
+    "nodemon": "^3.1.10",
+    "prettier": "^3.6.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2"
   }
 }
